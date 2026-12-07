@@ -1,0 +1,24 @@
+# ─────────────────────────────────────────────────────
+#   project · Official8B1T
+#   module  · security.yml — calls the shared Code Security gate (Stacks)
+#   author  · Jiří "8B1T" Lhotský
+# ─────────────────────────────────────────────────────
+# The gate itself lives in Official8B1T/Stacks (STACKS.md → Code Security).
+# Public repo, so Actions minutes are free and the gate runs on every change.
+
+name: Code Security
+
+on:
+  push: # every branch: a secret is caught before any PR exists
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * 1" # new rules reach unchanged history too
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    uses: Official8B1T/Stacks/.github/workflows/security.yml@main
